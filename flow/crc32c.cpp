@@ -27,7 +27,7 @@
 
 #include "flow/crc32c.h"
 
-#if !defined(__aarch64__) && !defined(__powerpc64__)
+#if !defined(__aarch64__) && !defined(__powerpc64__) && !defined(__loongarch64)
 #include <nmmintrin.h>
 #endif
 #include <stdio.h>

@@ -87,7 +87,7 @@
 #include <ftw.h>
 #include <pwd.h>
 #include <sched.h>
-#if !defined(__aarch64__) && !defined(__powerpc64__)
+#if !defined(__aarch64__) && !defined(__powerpc64__) && !defined(__loongarch64)
 #include <cpuid.h>
 #endif
 
@@ -3196,7 +3196,7 @@ bool isHwCrcSupported() {
 	int info[4];
 	__cpuid(info, 1);
 	return (info[2] & (1 << 20)) != 0;
-#elif defined(__aarch64__)
+#elif defined(__aarch64__) || defined(__loongarch64)
 	return true; /* force to use crc instructions */
 #elif defined(__powerpc64__)
 	return false; /* force not to use crc instructions */

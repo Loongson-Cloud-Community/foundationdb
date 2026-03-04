@@ -21,6 +21,8 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "a
   set(cpu "aarch64")
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ppc64le|powerpc64le)")
   set(cpu "ppc64le")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(loongarch64)")
+  set(cpu "loongarch64")
 endif()
 
 set(IS_ARM_MAC NO)

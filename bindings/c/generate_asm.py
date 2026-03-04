@@ -59,7 +59,7 @@ def write_windows_asm(asmfile, functions):
 
 
 def write_unix_asm(asmfile, functions, prefix):
-    if cpu != "aarch64" and cpu!= "ppc64le":
+    if cpu != "aarch64" and cpu!= "ppc64le" and cpu != "loongarch64":
         asmfile.write(".intel_syntax noprefix\n")
 
     i = 0
@@ -164,6 +164,11 @@ def write_unix_asm(asmfile, functions, prefix):
             asmfile.write("\tmtlr 0\n")
             asmfile.write("\tblr\n")
             i = i + 1
+        elif cpu == "loongarch64":
+            asmfile.write("\tpcalau12i $t0, %%got_pc_hi20(fdb_api_ptr_%s)\n" % f)
+            asmfile.write("\tld.d $t0, $t0, %%got_pc_lo12(fdb_api_ptr_%s)\n" % f)
+            asmfile.write("\tld.d $t0, $t0, 0\n")
+            asmfile.write("\tjirl $zero, $t0, 0\n")
         else:
             asmfile.write(
                 "\tmov r11, qword ptr [%sfdb_api_ptr_%s@GOTPCREL+rip]\n" % (prefix, f))

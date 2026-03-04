@@ -68,6 +68,8 @@ public:
 			__asm__ volatile("isb");
 #elif defined(__powerpc64__)
 			__asm__ volatile("or 27,27,27" ::: "memory");
+#elif defined(__loongarch__) || defined(__loongarch64)
+                        __asm__ volatile("nop" ::: "memory");			
 #else
 			_mm_pause();
 #endif

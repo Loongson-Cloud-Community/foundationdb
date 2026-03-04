@@ -439,9 +439,16 @@ inline static uint64_t timestampCounter() {
 	asm volatile("mrs %0, cntvct_el0" : "=r"(timer));
 	return timer;
 }
+#elif defined(__loongarch__) || defined(__loongarch64)
+inline static uint64_t timestampCounter() {
+    uint64_t counter;
+    uint64_t unused;
+    __asm__ volatile("rdtime.d %0, %1" : "=r"(counter), "=r"(unused) : : "memory");
+    return counter;
+}
 #elif defined(_powerpc64_)
 #include <emmintrin.h>
-#elif defined(__linux__)
+#elif defined(__linux__) && !defined(__loongarch64)
 #include <x86intrin.h>
 #define timestampCounter() __rdtsc()
 #elif defined(__APPLE__) // macOS on Intel
@@ -507,7 +514,7 @@ inline static int64_t interlockedOr64(volatile int64_t* a, int64_t b) {
 	return _InterlockedOr64(a, b);
 }
 #elif defined(__GCC_HAVE_SYNC_COMPARE_AND_SWAP_8)
-#ifndef __aarch64__
+#ifndef __loongarch64
 #include <xmmintrin.h>
 #endif
 inline static int32_t interlockedIncrement(volatile int32_t* a) {
@@ -833,6 +840,31 @@ static inline uint64_t hwCrc32cU64(uint64_t crc, uint64_t v) {
 	uint64_t ret;
 	asm volatile("crc32cx %w[r], %w[c], %x[v]" : [r] "=r"(ret) : [c] "r"(crc), [v] "r"(v));
 	return ret;
+}
+#elif __loongarch64
+#include <stdint.h>
+static inline uint32_t hwCrc32cU8(uint32_t crc, unsigned char value) {
+    uint32_t result;
+    asm volatile("crcc.w.b.w %0, %1, %2" : "=r"(result) : "r"((uint32_t)value), "r"(crc));
+    return result;
+}
+
+static inline uint32_t hwCrc32cU16(uint32_t crc, uint16_t value) {
+    uint32_t result;
+    asm volatile("crcc.w.h.w %0, %1, %2" : "=r"(result) : "r"((uint32_t)value), "r"(crc));
+    return result;
+}
+
+static inline uint32_t hwCrc32cU32(uint32_t crc, uint32_t value) {
+    uint32_t result;
+    asm volatile("crcc.w.w.w %0, %1, %2" : "=r"(result) : "r"(value), "r"(crc));
+    return result;
+}
+
+static inline uint64_t hwCrc32cU64(uint64_t crc, uint64_t value) {
+    uint64_t result;
+    asm volatile("crcc.w.d.w %0, %1, %2" : "=r"(result) : "r"(value), "r"(crc));
+    return (uint64_t)(uint32_t)result;
 }
 #else
 #ifndef __powerpc64__

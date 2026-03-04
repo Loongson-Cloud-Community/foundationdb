@@ -182,3 +182,112 @@ Under Windows, only Visual Studio with ClangCl is supported
 1. `cmake -G "Visual Studio 16 2019" -A x64 -T ClangCl <PATH_TO_FOUNDATIONDB_SOURCE>`
 1. `msbuild /p:Configuration=Release foundationdb.sln`
 1. To increase build performance, use `/p:UseMultiToolTask=true` and `/p:CL_MPCount=<NUMBER_OF_PARALLEL_JOBS>` 
+
+loongarch64:
+mkdir -p 
+cmake -G Ninja     -DBUILD_SERVER=OFF     -DBUILD_CLIENT=ON   -DUSE_WERROR=OFF -DCMAKE_BUILD_TYPE:STRING=None -DCMAKE_CXX_STANDARD:STRING=17 -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--as-needed" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-DBOOST_USE_UCONTEXT" -DBUILD_DOCUMENTATION=OFF  ../
+
+ninja fdb_c
+
+loongarch64 cmake config:
+ ALLOC_INSTRUMENTATION            OFF
+ BENCHMARK_BUILD_32_BITS          OFF
+ BENCHMARK_DOWNLOAD_DEPENDENCIE   OFF
+ BENCHMARK_ENABLE_ASSEMBLY_TEST   OFF
+ BENCHMARK_ENABLE_EXCEPTIONS	  ON
+ BENCHMARK_ENABLE_GTEST_TESTS     ON
+ BENCHMARK_ENABLE_INSTALL         ON
+ BENCHMARK_ENABLE_LIBPFM          OFF
+ BENCHMARK_ENABLE_LTO             OFF
+ BENCHMARK_USE_LIBCXX             OFF
+ BUILD_AWS_BACKUP                 OFF
+ BUILD_AZURE_BACKUP               OFF
+ BUILD_C_BINDING                  ON
+ BUILD_DOCUMENTATION              OFF
+ BUILD_GO_BINDING                 ON
+ BUILD_JAVA_BINDING               OFF
+ BUILD_PYTHON_BINDING             OFF
+ BUILD_RUBY_BINDING               OFF
+ Boost_DIR                        Boost_DIR-NOTFOUND
+ CLUSTER_DESCRIPTION1             83EqQcKd
+ CLUSTER_DESCRIPTION2             xS5U7Xxa
+ CMAKE_BUILD_TYPE                 RelWithDebInfo
+ CMAKE_CXX_STANDARD               17
+ CMAKE_INSTALL_PREFIX             /usr/local
+ CMAKE_Java_ARCHIVE               /usr/bin/jar
+ CMAKE_Java_RUNTIME               /usr/bin/java
+ COROUTINE_IMPL                   boost
+ DISABLE_TLS                      ON
+ ENABLE_BUGGIFY                   ON
+ ENABLE_SIMULATION_TESTS          OFF
+ FAT_JAR_BINARIES                 NOTFOUND
+ FDB_RELEASE                      ON
+ FDB_RELEASE_CANDIDATE            OFF
+ FMT_CUDA_TEST                    OFF
+ FMT_DEBUG_POSTFIX                d
+ FMT_DOC                          OFF
+ FMT_FUZZ                         OFF
+ FMT_INC_DIR                      include
+ FMT_INSTALL                      OFF
+ FMT_MODULE                 	  OFF
+ FMT_OS                           ON
+ FMT_PEDANTIC                     OFF
+ FMT_SYSTEM_HEADERS               OFF
+ FMT_TEST                         OFF
+ FMT_WERROR                       OFF
+ FORCE_ALL_COMPONENTS             OFF
+ FORCE_BOOST_BUILD                OFF
+ GEM_EXECUTABLE                   GEM_EXECUTABLE-NOTFOUND
+ GENERATE_DEBUG_PACKAGES          OFF
+ GO_EXECUTABLE                    /usr/bin/go
+ LIBRT                            /usr/lib64/librt.a
+ MCS_EXECUTABLE                   /usr/bin/mcs
+ MONO_EXECUTABLE                  /usr/bin/mono
+ OLD_FDBSERVER_BINARY             /root/doris/foundationdb-7.1.66/build/bin/fdbserver
+ OPEN_FOR_IDE                     OFF
+ PORTABLE_ROCKSDB                 1       
+ PROFILE_INSTR_GENERATE           OFF
+ PROFILE_INSTR_USE                  
+ RELATIVE_DEBUG_PATHS             OFF
+ ROCKSDB_TOOLS                    OFF
+ RUN_IGNORED_TESTS                OFF
+ RUN_JAVA_INTEGRATION_TESTS       OFF
+ RUN_JAVA_TESTS                   OFF
+ RUN_JUNIT_TESTS                  OFF
+ SEED                             0xe9e5e984
+ SSD_ROCKSDB_EXPERIMENTAL         OFF
+ STATIC_LINK_LIBCXX               ON
+ TEST_AGGREGATE_TRACES            NONE
+ TEST_EXCLUDE                     .^
+ TEST_INCLUDE                     .*
+ TEST_KEEP_LOGS                   FAILED
+ TEST_KEEP_SIMDIR                 NONE
+ TEST_LOG_FORMAT                  xml    
+ TEST_PACKAGE_ADD_DIRECTORIES     
+ TEST_PACKAGE_EXCLUDE       	  .^
+ TEST_PACKAGE_INCLUDE             .*
+ TRACE_PC_GUARD_INSTRUMENTATION   
+ USE_ASAN                         OFF
+ USE_AVX                          OFF
+ USE_AVX512F                      OFF
+ USE_CCACHE                       OFF
+ USE_DTRACE                       OFF
+ USE_GCOV                         OFF
+ USE_GPERFTOOLS                   OFF
+ USE_JEMALLOC                     OFF
+ USE_LD                           DEFAULT
+ USE_LIBCXX                       OFF
+ USE_LTO                          OFF
+ USE_MSAN                         OFF
+ USE_TSAN                         OFF
+ USE_UBSAN                        OFF
+ USE_VALGRIND                     OFF
+ USE_VALGRIND_FOR_CTEST           OFF
+ USE_WERROR                       OFF
+ WITH_LIBURING                    OFF
+ lz4_STATIC_LIBRARIES             /usr/lib64/liblz4.a
+ msgpack_DIR                      msgpack_DIR-NOTFOUND
+ pycodestyle                      pycodestyle-NOTFOUND
+ toml11_DIR                       toml11_DIR-NOTFOUND
+
+

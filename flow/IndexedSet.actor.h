@@ -32,6 +32,14 @@
 #include "flow/Platform.h"
 #include "flow/actorcompiler.h" // This must be the last #include.
 
+static inline void prefetch_node(void* ptr) {
+#ifdef __x86_64__
+    _mm_prefetch((const char*)ptr, _MM_HINT_T0);
+#else
+    __builtin_prefetch(ptr, 0, 0);
+#endif
+}
+
 ACTOR template <class Node>
 [[flow_allow_discard]] Future<Void> ISFreeNodes(std::vector<Node*> toFree, bool synchronous) {
 	// Frees the forest of nodes in the 'toFree' vector.
@@ -48,7 +56,7 @@ ACTOR template <class Node>
 	while (!prefetchQueue.empty() || !toFree.empty()) {
 
 		while (prefetchQueue.size() < 10 && !toFree.empty()) {
-			_mm_prefetch((const char*)toFree.back(), _MM_HINT_T0);
+			prefetch_node(toFree.back());
 			prefetchQueue.push_back(toFree.back());
 			toFree.pop_back();
 		}

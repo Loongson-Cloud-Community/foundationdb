@@ -186,6 +186,9 @@ private:
 #define ABSL_STACKTRACE_INL_HEADER "stacktrace_internal/stacktrace_unimplemented-inl.inc"
 #elif defined(_WIN32) // windows
 #define ABSL_STACKTRACE_INL_HEADER "stacktrace_internal/stacktrace_win32-inl.inc"
+#elif defined(__loongarch64)
+#define ABSL_STACKTRACE_INL_HEADER \
+  "stacktrace_internal/stacktrace_loongarch64-inl.inc"
 
 // Finally, test NO_FRAME_POINTER.
 #elif !defined(NO_FRAME_POINTER)
